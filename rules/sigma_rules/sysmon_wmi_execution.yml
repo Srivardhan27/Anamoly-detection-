@@ -1,0 +1,24 @@
+title: WMI Remote Process Execution
+id: f9901aa2-5510-4712-a102-33910901ab34
+status: production
+description: Detects WMI process execution on remote hosts for lateral movement or stealth execution.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1047/
+tags:
+    - attack.execution
+    - attack.t1047
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains:
+            - 'process call create'
+            - '/node:'
+    condition: selection
+falsepositives:
+    - Remote administration tools
+level: medium

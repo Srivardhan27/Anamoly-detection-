@@ -1,0 +1,26 @@
+title: Local User Account Creation via Net Utility
+id: 7789ab10-901a-4981-a901-20981bca0012
+status: production
+description: Detects creation of local user accounts or addition of users to local Administrator groups.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+        CommandLine|contains:
+            - 'user /add'
+            - 'localgroup administrators'
+    condition: selection
+falsepositives:
+    - Admin account provisioning
+level: high

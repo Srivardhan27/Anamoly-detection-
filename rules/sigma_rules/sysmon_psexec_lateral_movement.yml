@@ -1,0 +1,23 @@
+title: Lateral Movement via PsExec Execution
+id: c5d67f12-2890-410a-81a2-3f191ab772a0
+status: production
+description: Detects execution of PsExec service executable indicating remote lateral movement over SMB.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1021/002/
+tags:
+    - attack.lateral_movement
+    - attack.t1021.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\PSEXESVC.exe'
+            - '\psexec.exe'
+    condition: selection
+falsepositives:
+    - Legitimate Sysinternals remote administration
+level: high

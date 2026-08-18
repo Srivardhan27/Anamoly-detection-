@@ -1,0 +1,24 @@
+title: Windows Event Log Clearing via Wevtutil
+id: 1109a228-4421-4b11-921a-78910029bca1
+status: production
+description: Detects clearing of Windows Event logs using wevtutil command line utility to cover attacker tracks.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1070/001/
+tags:
+    - attack.defense_evasion
+    - attack.t1070.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\wevtutil.exe'
+        CommandLine|contains:
+            - ' cl '
+            - 'clear-log'
+    condition: selection
+falsepositives:
+    - Admin log maintenance procedures
+level: high

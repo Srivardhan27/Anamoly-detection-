@@ -1,0 +1,27 @@
+title: Ingress Tool Transfer via CertUtil
+id: 593a118e-4f10-410a-b21a-45c11029ab01
+status: production
+description: Detects CertUtil downloading remote files or decoding base64 payloads to bypass security controls.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1105/
+tags:
+    - attack.command_and_control
+    - attack.defense_evasion
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\certutil.exe'
+        CommandLine|contains:
+            - '-urlcache'
+            - '-split'
+            - '-decode'
+            - 'http'
+    condition: selection
+falsepositives:
+    - Certificate management scripts
+level: high

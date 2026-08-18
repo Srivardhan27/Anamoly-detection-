@@ -1,34 +1,19 @@
 {
-  "name": "cybersentinel",
-  "private": true,
+  "name": "cybersecurity-project",
   "version": "1.0.0",
-  "type": "module",
+  "description": "[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/) [![Sigma](https://img.shields.io/badge/Rules-Sigma%20YAML-orange.svg)](https://github.com/SigmaHQ/sigma) [![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-red.svg)](https://streamlit.io/) [![MITRE ATT&CK](https://img.shields.io/badge/Framework-MITRE%20ATT%2CK-red.svg)](https://attack.mitre.org/) [![Tests](https://img.shields.io/badge/Tests-Passing%20(7%2F7)-brightgreen.svg)]()",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "vite build --noEmit",
-    "preview": "vite preview"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
   "dependencies": {
-    "axios": "^1.6.8",
-    "clsx": "^2.1.0",
-    "firebase": "^10.11.0",
-    "html2canvas": "^1.4.1",
-    "jspdf": "^2.5.1",
-    "lucide-react": "^0.368.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^6.22.3",
-    "recharts": "^2.12.5",
-    "tailwind-merge": "^2.2.2"
-  },
-  "devDependencies": {
-    "@types/react": "^18.2.66",
-    "@types/react-dom": "^18.2.22",
-    "@vitejs/plugin-react": "^4.2.1",
-    "autoprefixer": "^10.4.19",
-    "postcss": "^8.4.38",
-    "tailwindcss": "^3.4.3",
-    "vite": "^5.2.8"
+    "firebase-tools": "^15.27.0"
   }
 }

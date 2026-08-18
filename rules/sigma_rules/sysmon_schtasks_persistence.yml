@@ -1,0 +1,27 @@
+title: Persistence via Scheduled Task Creation
+id: 978ab120-11aa-4299-88ab-41009128abef
+status: production
+description: Detects scheduled task creation using schtasks.exe with elevated privileges or suspicious paths.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains:
+            - '/create'
+            - '/ru SYSTEM'
+            - 'C:\Users\Public'
+            - 'C:\Windows\Temp'
+    condition: selection
+falsepositives:
+    - Software installer persistence
+level: high

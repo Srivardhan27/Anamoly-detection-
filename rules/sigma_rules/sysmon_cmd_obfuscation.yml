@@ -1,0 +1,25 @@
+title: Command Prompt Reconnaissance and Obfuscation
+id: a209b110-871a-4122-8172-1082ab201988
+status: production
+description: Detects command prompt reconnaissance execution combining whoami, net group, or concatenated commands.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1059/003/
+tags:
+    - attack.execution
+    - attack.t1059.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\cmd.exe'
+        CommandLine|contains:
+            - 'whoami /all'
+            - 'net group "Domain Admins"'
+            - 'systeminfo'
+    condition: selection
+falsepositives:
+    - Helpdesk troubleshooting
+level: medium

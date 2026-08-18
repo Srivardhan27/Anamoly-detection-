@@ -1,0 +1,25 @@
+title: Process Injection via CreateRemoteThread
+id: b6109a12-4412-401a-8901-229019aa88ff
+status: production
+description: Detects process injection using CreateRemoteThread into sensitive system processes like lsass or svchost.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1055/
+tags:
+    - attack.defense_evasion
+    - attack.privilege_escalation
+    - attack.t1055
+logsource:
+    category: create_remote_thread
+    product: windows
+detection:
+    selection:
+        EventID: 8
+        TargetImage|endswith:
+            - '\lsass.exe'
+            - '\svchost.exe'
+    condition: selection
+falsepositives:
+    - Security agent DLL injection
+level: high

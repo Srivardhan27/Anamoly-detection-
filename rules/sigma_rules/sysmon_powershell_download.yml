@@ -1,0 +1,29 @@
+title: Suspicious Obfuscated PowerShell Execution
+id: 41b0b5d5-896c-4861-a477-7729f27a206a
+status: experimental
+description: Detects PowerShell command line execution with hidden window style or Base64 encoded commands.
+author: Detection Engineering Team
+date: 2026/08/18
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        CommandLine|contains:
+            - '-EncodedCommand'
+            - '-enc'
+            - '-w hidden'
+            - 'Invoke-WebRequest'
+            - 'DownloadString'
+    condition: selection
+falsepositives:
+    - Administrative maintenance scripts
+level: high
